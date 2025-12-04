@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auteur - Ebooks Marketing & Cybersécurité</title>
+    
+    <!-- Importation de la police Inter pour un look moderne et clean -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-secondary: #666666;
+            --accent-color: #000000;
+            --card-bg: #fafafa;
+            --border-color: #e5e5e5;
+            --spacing-unit: 2rem;
+            --container-width: 1100px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.5rem; font-weight: 600; }
+        p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 12px 32px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 50px; /* Style "Pill" */
+            transition: var(--transition);
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            text-align: center;
+            border-radius: 4px;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            height: 90vh; /* Prend presque tout l'écran */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        /* --- SECTIONS GÉNÉRALES --- */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .category-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* --- GRID DES EBOOKS --- */
+        .ebook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* --- CARTE EBOOK --- */
+        .card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .card-image-placeholder {
+            width: 100%;
+            aspect-ratio: 2/3; /* Format livre standard */
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #999;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Effet visuel simple pour simuler une couverture */
+        .card-image-placeholder::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .card-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ebook-desc {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            header { height: auto; padding: 6rem 1rem; }
+            .container { padding: 0 1.5rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION HEADER -->
+    <header id="home">
+        <div class="container">
+            <h1>Vivien Agueounde</h1>
+            <p class="hero-tagline">
+                Expert en stratégies digitales scalables et architecte en cybersécurité.<br>
+                Je partage mes méthodes concrètes à travers mes ouvrages.
+            </p>
+            <a href="#ebooks" class="btn">Voir les ebooks</a>
+        </div>
+    </header>
+
+    <!-- SECTION EBOOKS -->
+    <section id="ebooks">
+        <div class="container">
+            
+            <div class="section-header">
+                <h2>Mes Ebooks</h2>
+                <p>Des ressources pratiques, sans jargon inutile, pour passer à l'action immédiatement.</p>
+            </div>
+
+            <!-- CATÉGORIE : MARKETING DIGITAL -->
+            <div class="category">
+                <h3 class="category-title">Marketing Digital</h3>
+
+                <div class="ebook-grid">
+                    <!-- Ebook 1 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/routinemental.png" alt="Couverture de l'ebook Routine Mentale" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>Briser la Routine Mentale de ta Cible</h3>
+                            <p class="ebook-desc">Comment capter l'attention, créer le choc mental et influencer la prise de décision</p>
+                            <a href="https://drive.google.com/uc?export=download&id=1v39quCxsvrB_t1r_knJYWL-IIU_5RRK_" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+
+                    <!-- Ebook 2 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/storytelling.png" alt="Couverture de l'ebook L'Art de Vendre sans Vendre" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>L'Art de Vendre sans Vendre - Les 7 techniques de storytelling pour captiver, persuader et transformer votre audience</h3>
+                            <p class="ebook-desc">Les 7 techniques de storytelling pour captiver, persuader et transformer votre audience</p>
+                            <a href="https://drive.google.com/uc?export=download&id=1hI6vT3yWG0ROA39WAUB-lN4d4duWYSeA" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+
+                    <!-- Ebook 3 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/marquepersonnel.png" alt="Couverture de l'ebook Marque Personnelle" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>Les 10 Piliers de Votre Marque Personnelle</h3>
+                            <p class="ebook-desc">Construire une image qui attire les opportunités</p>
+                            <a href="https://drive.google.com/uc?export=download&id=1BFALLcFocTUeHbfvJBjXxNLSIYKtIaNC" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- CATÉGORIE : CYBERSÉCURITÉ -->
+            <div class="category">
+                <h3 class="category-title">Cybersécurité</h3>
+
+                <div class="ebook-grid">
+                    <!-- Ebook 4 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/bouclier.png" alt="Couverture de l'ebook Bouclier Digital" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>Bouclier digital — Comment protéger votre ordinateur et vos données contre les menaces invisibles</h3>
+                            <p class="ebook-desc">Guide pratique pour détecter, prévenir et corriger les failles courantes (malwares, phishing, mises à jour, sauvegardes). Simple et directement applicable pour tous.</p>
+                            <a href="https://drive.google.com/uc?export=download&id=15DhG-zB6ru8ordmAqONvNehN04GgFNYp" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+
+                    <!-- Ebook 5 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/vol identité.png" alt="Couverture de l'ebook Identité Sécurisée" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>Identité sécurisée — Protéger votre vie numérique et vos informations personnelles</h3>
+                            <p class="ebook-desc">Manuel pour sécuriser comptes, mots de passe, réseaux sociaux et documents personnels — conseils concrets et checklists.</p>
+                            <a href="https://drive.google.com/file/d/15vsIpeMamrOdEpRSNpx0d7T0T2zgwq63/view?usp=sharing" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+
+                    <!-- Ebook 6 -->
+                    <article class="card">
+                        <div class="card-image-placeholder">
+                            <img src="images/maison.png" alt="Couverture de l'ebook Sécurité Maison" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="card-content">
+                            <h3>Comprendre la sécurité à la maison</h3>
+                            <p class="ebook-desc">Sécurité numérique familiale : routeurs, objets connectés, protection des enfants en ligne et bonnes pratiques domestiques.</p>
+                            <a href="https://drive.google.com/uc?export=download&id=1XKbjE5LKb6Ij2h5-Pcxm9EhxYRrWqB2y" target="_blank" class="btn-outline">Télécharger sur Drive</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> Vivien Agueounde. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT MINIMAL (Pour la date automatique) -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
